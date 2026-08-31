@@ -1,0 +1,20 @@
+{
+  "brute_force": {
+    "description": "Repeated failed logins from the same IP within a short window",
+    "threshold": 5,
+    "window_seconds": 120,
+    "action": "block_ip"
+  },
+  "request_flood": {
+    "description": "Abnormally high request rate from a single IP (possible DoS)",
+    "threshold": 60,
+    "window_seconds": 30,
+    "action": "block_ip"
+  },
+  "signature_match_repeat": {
+    "description": "Multiple SQLi/XSS/path-traversal attempts from the same IP",
+    "threshold": 3,
+    "window_seconds": 300,
+    "action": "block_ip"
+  }
+}

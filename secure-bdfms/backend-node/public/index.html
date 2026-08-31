@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SecureBDFMS — Control Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ AUTH SCREEN ============ -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand">
+        <span class="brand-mark">◆</span>
+        <span class="brand-name">SecureBDFMS</span>
+      </div>
+      <p class="brand-sub">Distributed storage. Real-time intrusion prevention.</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Log in</button>
+        <button class="auth-tab" data-tab="register">Register</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <label>Username
+          <input type="text" id="login-username" autocomplete="username" required />
+        </label>
+        <label>Password
+          <input type="password" id="login-password" autocomplete="current-password" required />
+        </label>
+        <button type="submit" class="btn btn-primary">Enter control room</button>
+        <p class="auth-error" id="login-error"></p>
+      </form>
+
+      <form id="register-form" class="auth-form hidden">
+        <label>Username
+          <input type="text" id="register-username" autocomplete="username" required />
+        </label>
+        <label>Password
+          <input type="password" id="register-password" autocomplete="new-password" required />
+        </label>
+        <button type="submit" class="btn btn-primary">Create account</button>
+        <p class="auth-error" id="register-error"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ MAIN APP ============ -->
+  <div id="app-screen" class="app-screen hidden">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">◆</span>
+        <span class="brand-name">SecureBDFMS</span>
+      </div>
+      <nav class="toplinks">
+        <button class="toplink active" data-view="files">Files</button>
+        <button class="toplink" data-view="security">Security</button>
+      </nav>
+      <div class="topright">
+        <span id="whoami" class="whoami"></span>
+        <button id="logout-btn" class="btn btn-ghost">Log out</button>
+      </div>
+    </header>
+
+    <!-- ---------- FILES VIEW ---------- -->
+    <section id="view-files" class="view">
+      <div class="panel upload-panel">
+        <h2>Upload a file</h2>
+        <p class="muted">Files are chunked, encrypted with AES-256-GCM, and replicated across the storage cluster before this shows "uploaded."</p>
+        <form id="upload-form" class="upload-form">
+          <input type="file" id="file-input" required />
+          <button type="submit" class="btn btn-primary">Upload</button>
+        </form>
+        <div id="upload-status" class="status-line"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Your files</h2>
+          <button id="refresh-files" class="btn btn-ghost btn-small">Refresh</button>
+        </div>
+        <table class="data-table" id="files-table">
+          <thead>
+            <tr><th>Name</th><th>Size</th><th>Chunks</th><th>Checksum</th><th></th></tr>
+          </thead>
+          <tbody id="files-tbody">
+            <tr class="empty-row"><td colspan="5">No files yet — upload one above.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ---------- SECURITY VIEW ---------- -->
+    <section id="view-security" class="view hidden">
+
+      <div class="panel topology-panel">
+        <h2>Cluster topology</h2>
+        <p class="muted">Live. Nodes flash red when the IDS/IPS logs an event tied to them.</p>
+        <div id="topology-wrap"></div>
+      </div>
+
+      <div class="security-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Live alert feed</h2>
+            <span class="pulse-dot" id="feed-pulse"></span>
+          </div>
+          <div class="alert-feed" id="alert-feed">
+            <p class="muted">No alerts yet. The engine is watching.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Blocked IPs (IPS enforcement)</h2>
+          <table class="data-table" id="blocklist-table">
+            <thead><tr><th>IP</th><th>Rule</th><th>Reason</th><th></th></tr></thead>
+            <tbody id="blocklist-tbody">
+              <tr class="empty-row"><td colspan="4">No IPs currently blocked.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
